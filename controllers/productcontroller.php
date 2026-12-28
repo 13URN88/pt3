@@ -5,10 +5,22 @@ class ProductController extends Controller {
  
     public function __construct() {
         $this->model = $this->model("productmodel");
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+    }
+
+    private function flash($message, $context = 'success') {
+        $_SESSION['flash'] = [
+            'message' => $message,
+            'context' => $context,
+        ];
     }
  
     public function index() {
-        $this->renderProducts();
+        $flash = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+        $this->renderProducts(['flash' => $flash]);
     }
 
     public function edit($id = '') {
@@ -37,8 +49,10 @@ class ProductController extends Controller {
         try {
             if ($originalProductNum === '') {
                 $this->model->create($data);
+                $this->flash('Product created successfully.', 'success');
             } else {
                 $this->model->update($data);
+                $this->flash('Product updated successfully.', 'success');
             }
         } catch (PDOException $exception) {
             if ((int) ($exception->errorInfo[1] ?? 0) !== 1062) {
@@ -78,6 +92,7 @@ class ProductController extends Controller {
         }
 
         $this->model->delete($id);
+        $this->flash('Product deleted successfully.', 'danger');
         header('Location: ' . BASE_URL . 'productcontroller', true, 303);
     }
 

@@ -5,10 +5,22 @@ class StaffController extends Controller {
 
     public function __construct() {
         $this->model = $this->model("staffmodel");
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+    }
+
+    private function flash($message, $context = 'success') {
+        $_SESSION['staff_flash'] = [
+            'message' => $message,
+            'context' => $context,
+        ];
     }
 
     public function index() {
-        $this->renderStaffs();
+        $flash = $_SESSION['staff_flash'] ?? null;
+        unset($_SESSION['staff_flash']);
+        $this->renderStaffs(['flash' => $flash]);
     }
 
     public function edit($id = '') {
@@ -37,8 +49,10 @@ class StaffController extends Controller {
         try {
             if ($originalStaffNum === '') {
                 $this->model->create($data);
+                $this->flash('Staff created successfully.', 'success');
             } else {
                 $this->model->update($data);
+                $this->flash('Staff updated successfully.', 'success');
             }
         } catch (PDOException $exception) {
             if ((int) ($exception->errorInfo[1] ?? 0) !== 1062) {
@@ -74,6 +88,7 @@ class StaffController extends Controller {
         }
 
         $this->model->delete($id);
+        $this->flash('Staff deleted successfully.', 'danger');
         header('Location: ' . BASE_URL . 'staffcontroller', true, 303);
     }
 

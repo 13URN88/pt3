@@ -5,10 +5,22 @@ class CustomerController extends Controller {
 
     public function __construct() {
         $this->model = $this->model("customermodel");
+        if(session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
     }
 
+    private function flash($message, $context = 'success') {
+    $_SESSION['customer_flash'] = [
+        'message' => $message,
+        'context' => $context,
+    ];
+}
+
     public function index() {
-        $this->renderCustomers();
+       $flash= $_SESSION['customer_flash'] ?? null;
+       unset($_SESSION['customer_flash']);
+       $this->renderCustomers(['flash' => $flash]);
     }
 
     public function edit($id = '') {
@@ -37,8 +49,10 @@ class CustomerController extends Controller {
         try {
             if ($originalCustomerNum === '') {
                 $this->model->create($data);
+                $this->flash('Customer created successfully.', 'success');
             } else {
                 $this->model->update($data);
+                $this->flash('Customer updated successfully.', 'success');
             }
         } catch (PDOException $exception) {
             if ((int) ($exception->errorInfo[1] ?? 0) !== 1062) {
@@ -75,6 +89,7 @@ class CustomerController extends Controller {
         }
 
         $this->model->delete($id);
+        $this->flash('Customer deleted successfully.', 'danger');
         header('Location: ' . BASE_URL . 'customercontroller', true, 303);
     }
 

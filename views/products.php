@@ -163,9 +163,13 @@ products
                   <a href="<?= BASE_URL ?>productcontroller/edit/<?= rawurlencode($product['fld_product_num']) ?>" class="btn btn-sm btn-warning">
                     <i class="bi bi-pencil"></i>
                   </a>
-                  <a href="<?= BASE_URL ?>images/<?= htmlspecialchars($product['fld_product_image'] ?? '') ?>" target="_blank" class="btn btn-sm btn-info text-white">
-                        <i class="bi bi-image"></i>
-                    </a>
+                 <a href="#" class="btn btn-sm btn-info text-white"
+                        data-bs-toggle="modal"
+                        data-bs-target="#imageModal"
+                        data-image="<?= htmlspecialchars($product['fld_product_image'] ?? '') ?>"
+                        data-product="<?= htmlspecialchars($product['fld_product_num'] . ' - ' . $product['fld_product_name']) ?>">
+                     <i class="bi bi-image"></i>
+                 </a>
                   <a href="<?= BASE_URL ?>productcontroller/delete/<?= rawurlencode($product['fld_product_num']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this product?');">
                       <i class="bi bi-trash"></i>
                   </a>
@@ -182,6 +186,76 @@ products
         </div>
     </div>
 </div>
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imageModalLabel">Product Image</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalImage" src="" alt="Product image" class="img-fluid rounded">
+                <p id="modalNoImage" class="text-muted d-none mt-3">No image available for this product.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const imageModal = document.getElementById('imageModal');
+    if (!imageModal) return;
+
+    imageModal.addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        const imageFile = button.getAttribute('data-image');
+        const productLabel = button.getAttribute('data-product');
+
+        const modalImage = document.getElementById('modalImage');
+        const modalNoImage = document.getElementById('modalNoImage');
+        const modalTitle = document.getElementById('imageModalLabel');
+
+        modalTitle.textContent = productLabel || 'Product Image';
+
+        if (imageFile && imageFile.trim() !== '') {
+            modalImage.src = '<?= BASE_URL ?>images/' + imageFile;
+            modalImage.classList.remove('d-none');
+            modalNoImage.classList.add('d-none');
+        } else {
+            modalImage.src = '';
+            modalImage.classList.add('d-none');
+            modalNoImage.classList.remove('d-none');
+        }
+    });
+});
+</script>
+<?php if (!empty($flash)): ?>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="productToast" class="toast align-items-center text-bg-<?= htmlspecialchars($flash['context']) ?> border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    <?= htmlspecialchars($flash['message']) ?>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const toastEl = document.getElementById('productToast');
+    if (toastEl) {
+        const toast = new bootstrap.Toast(toastEl, {
+            autohide: true,
+            delay: 4000
+        });
+        toast.show();
+    }
+});
+</script>
 <?php
 $content = ob_get_clean();
 require_once 'layout.php';
