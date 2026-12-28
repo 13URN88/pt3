@@ -1,5 +1,10 @@
-
 <?php
+if (!isset($order) || !defined('BASE_URL')) {
+    http_response_code(404);
+    echo 'Open an invoice from the <a href="../ordercontroller/">Orders page</a>.';
+    return;
+}
+
 $grandTotal = 0;
 ob_start();
 ?>
