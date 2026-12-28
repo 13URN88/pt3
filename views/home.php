@@ -37,7 +37,7 @@ ob_start();
 
                 
               <div class="col-lg-5 text-end">
-                <a href="http://lrgs.ftsm.ukm.my/users/a217134/pt1/products.php"
+                <a href="<?= BASE_URL ?>productcontroller/"
                     class="btn btn-danger btn-lg position-absolute top-0 end-0 me-2 ">
                     <i class="bi bi-lightning-charge-fill me-2"></i>
                     View Products

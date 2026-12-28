@@ -43,10 +43,12 @@ ob_start();
                 <div class="col-md-3">
                     <label for="name" class="form-label">Name <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_name" id="name" type="text" class="form-control" placeholder="Enter Product Name" value="<?= htmlspecialchars($aproduct['fld_product_name'] ?? '') ?>" required>
+                    <div class="invalid-feedback">Please enter the product name.</div>
                 </div>
                 <div class="col-md-3">
                     <label for="price" class="form-label">Price (RM) <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_price" id="price" type="number" class="form-control" placeholder="Enter Price" value="<?= htmlspecialchars((string) ($aproduct['fld_product_price'] ?? '')) ?>" required min="0" step="0.01">
+                    <div class="invalid-feedback">Please enter a valid price (0 or more).</div>
                 </div>
                 <div class="col-md-3">
                     <label for="brand" class="form-label">Brand <span class="text-danger" aria-hidden="true">*</span></label>
@@ -66,18 +68,19 @@ ob_start();
 
                     <div class="invalid-feedback">
                          Please select a brand for this product.
-                    </div>
+                    </div>            
                 </div>
  
                 <div class="col-md-3">
-                    <label for="warranty" class="form-label">Warranty Period</label>
+                    <label for="warranty" class="form-label">Warranty Period <span class="text-danger" aria-hidden="true">*</span></label>
                     <?php $selectedWarranty = $aproduct['fld_product_warranty_period'] ?? ''; ?>
-                    <select name="warranty_period" id="warranty" class="form-select">
+                    <select name="warranty_period" id="warranty" class="form-select" required>
                         <option value="">Select Warranty</option>
                         <?php foreach (['No Warranty', '3 Months', '6 Months', '12 Months', '24 Months'] as $warranty): ?>
                             <option value="<?= htmlspecialchars($warranty) ?>" <?= $selectedWarranty === $warranty ? 'selected' : '' ?>><?= htmlspecialchars($warranty) ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <div class="invalid-feedback">Please select a warranty period.</div>
                 </div>
                 <div class="col-md-3">
                     <label for="compatibility" class="form-label">Vehicle Compatibility <span class="text-danger" aria-hidden="true">*</span></label>
@@ -88,11 +91,13 @@ ob_start();
                             <option value="<?= htmlspecialchars($compatibility) ?>" <?= $selectedCompatibility === $compatibility ? 'selected' : '' ?>><?= htmlspecialchars($compatibility) ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <div class="invalid-feedback">Please select a vehicle compatibility option.</div>
                 </div>
                  
                 <div class="col-md-3">
                     <label for="quantity" class="form-label">Quantity <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_quantity" id="quantity" type="number" class="form-control" placeholder="Enter Quantity" value="<?= htmlspecialchars((string) ($aproduct['fld_product_quantity'] ?? '')) ?>" required min="0">
+                    <div class="invalid-feedback">Please enter a quantity (0 or more).</div>
                 </div>
                 <div class="col-md-3">
                     <label for="product_image" class="form-label">Image</label>
