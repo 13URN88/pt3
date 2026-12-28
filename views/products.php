@@ -27,7 +27,7 @@ ob_start();
          
         <hr>
  
-      <form action="<?= BASE_URL ?>productcontroller/<?= isset($aproduct) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
+      <form action="<?= BASE_URL ?>productcontroller/<?= isset($aproduct) ? 'update' : 'save' ?>" method="post" id="product-form" class="needs-validation" novalidate>
             <?php if (isset($aproduct)): ?>
                 <input type="hidden" name="original_product_num" value="<?= htmlspecialchars($originalProductNum ?? $aproduct['fld_product_num']) ?>">
             <?php endif; ?>
@@ -35,6 +35,10 @@ ob_start();
                 <div class="col-md-3">
                     <label for="pid" class="form-label">Product ID <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_num" id="pid" type="text" class="form-control" placeholder="Enter Product ID" value="<?= htmlspecialchars($aproduct['fld_product_num'] ?? '') ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the Product ID.
+                    </div>
+
                 </div>
                 <div class="col-md-3">
                     <label for="name" class="form-label">Name <span class="text-danger" aria-hidden="true">*</span></label>
@@ -59,6 +63,10 @@ ob_start();
                             <option value="<?= htmlspecialchars($brand) ?>" <?= $selectedBrand === $brand ? 'selected' : '' ?>><?= htmlspecialchars($brand) ?></option>
                         <?php endforeach; ?>
                     </select>
+
+                    <div class="invalid-feedback">
+                         Please select a brand for this product.
+                    </div>
                 </div>
  
                 <div class="col-md-3">
@@ -103,6 +111,8 @@ ob_start();
                 </button>
             </div>
         </form>
+
+        
     </div>
 </div>
 
