@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded', function () {
         modalTitle.textContent = productLabel || 'Product Image';
 
         if (imageFile && imageFile.trim() !== '') {
-            modalImage.src = '<?= BASE_URL ?>images/' + imageFile;
+            modalImage.src = '<?= BASE_URL ?>../pt2/images/' + imageFile;
             modalImage.classList.remove('d-none');
             modalNoImage.classList.add('d-none');
         } else {
